@@ -16,7 +16,8 @@ buildscript {
 apply plugin: 'forge'
 
 dependencies {
-	implementation files('lib/Spark108-Core-1.2-dev.jar')
+	implementation files(providers.gradleProperty('spark108CoreJar')
+			.orElse('../Spark108-Core/build/libs/Spark108-Core-1.5-dev.jar').get())
 }
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'

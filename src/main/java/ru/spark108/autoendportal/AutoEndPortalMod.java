@@ -13,7 +13,7 @@ import net.minecraftforge.common.MinecraftForge;
 import ru.spark108.core.Spark108Core;
 
 @Mod(modid = AutoEndPortalMod.ID, name = "Spark108-AutoEndPortal", version = "@VERSION@",
-        acceptedMinecraftVersions = "[1.7.10]", dependencies = "required-after:spark108core@[1.2,)")
+        acceptedMinecraftVersions = "[1.7.10]", dependencies = "required-after:spark108core@[1.5,)")
 public class AutoEndPortalMod {
     public static final String ID = "spark108autoendportal";
     public static final Block FRAME = new PortalFrameBlock();
