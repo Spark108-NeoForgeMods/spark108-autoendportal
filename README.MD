@@ -2,7 +2,7 @@
 
 Мод для одиночной игры и сервера Minecraft 1.7.10 с Forge 10.13.4.1614. Рамка портала в край находится во вкладке «Декоративные блоки». Все рамки и зарегистрированные области активируются после первого убийства дракона Края в этом сохранении независимо от того, кто его убил. После победы новые рамки и области активируются сразу.
 
-На клиент и сервер установите [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) версии 1.5 или новее для Minecraft 1.7.10. Для сборки используется `../Spark108-Core/build/libs/Spark108-Core-1.5-dev.jar`. Путь к другому совместимому dev-JAR можно указать через `-Pspark108CoreJar=путь`.
+На клиент и сервер установите [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) версии 1.8 или новее для Minecraft 1.7.10. Для сборки используется `../Spark108-Core/build/libs/Spark108-Core-1.8-dev.jar`. Путь к другому совместимому dev-JAR можно указать через `-Pspark108CoreJar=путь`.
 
 ## Рамка портала
 
@@ -20,8 +20,10 @@ Spark108-Core загружает две секции из `config/spark108/autoe
 
 | Файл | Адрес в `/cmgr` | Содержимое |
 | --- | --- | --- |
-| `config.json` | `spark108.autoendportal.config` | Сумма награды и провайдер экономики. |
-| `phrase.json` | `spark108.autoendportal.phrase` | Сообщения о победе, уведомление о закрытом портале, справка, результаты и ошибки команд. |
+| `config.json5` | `spark108.autoendportal.config` | Сумма награды и провайдер экономики. |
+| `phrase.json5` | `spark108.autoendportal.phrase` | Сообщения о победе, уведомление о закрытом портале, справка, результаты и ошибки команд. |
+
+Если файла `.json5` ещё нет, Core при запуске переносит значения из одноимённого `.json` и сохраняет исходник. После переноса редактируйте файлы `.json5`.
 
 В `/cmgr gui` выберите «Порталы в Край — награда» или «Порталы в Край — сообщения». Наведите курсор на поле, чтобы увидеть его назначение и доступные подстановки. Изменения применяются сразу.
 
@@ -47,15 +49,15 @@ Spark108-Core загружает две секции из `config/spark108/autoe
 }
 ```
 
-Фразы команд в `phrase.json` используют ключи с префиксом `command.`. Шаблоны регистрации, удаления и `command.unknownId` поддерживают `{id}`. В `command.listEntry` доступны `{id}`, `{dimension}`, `{minX}`, `{y}`, `{minZ}`, `{maxX}`, `{maxZ}` и `{state}`. Команда `success` использует те же сообщения о победе, что и убийство дракона.
+Фразы команд в `phrase.json5` используют ключи с префиксом `command.`. Шаблоны регистрации, удаления и `command.unknownId` поддерживают `{id}`. В `command.listEntry` доступны `{id}`, `{dimension}`, `{minX}`, `{y}`, `{minZ}`, `{maxX}`, `{maxZ}` и `{state}`. Команда `success` использует те же сообщения о победе, что и убийство дракона.
 
-При обновлении с 1.0 перенесите свои тексты из `config.json` в `phrase.json`.
+При обновлении с версии 1.0 после первого запуска скопируйте свои тексты из старого `config.json` в `phrase.json5`.
 
 Провайдер `vault` использует зарегистрированную в Vault экономику Bukkit-совместимого сервера. Для подключения другой экономики вызовите `ru.spark108.autoendportal.economy.EconomyProviders.register(id, provider)` при инициализации мода-провайдера и укажите этот же `id` в `economyProvider`. Интерфейс `EconomyProvider` получает UUID, имя игрока и сумму. Возвращайте `true` после успешного начисления.
 
 Выделение можно сделать встроенными командами, модом WorldEdit для Forge или плагином WorldEdit на Bukkit-совместимом Forge-сервере. При наличии WorldEdit команды `pos1`, `pos2` и `clear` вызывают его `//pos1`, `//pos2` и `//desel`. Встроенные `pos1` и `pos2` ставят точки в блоке у ног игрока. [WorldEdit 6.1 для Bukkit и Cauldron](https://dev.bukkit.org/projects/worldedit/files/880435)
 
-Рамку выделения рисует Spark108-Core. Параметр `selectionPreviewEnabled` в `config/spark108/core/config.json` включает и выключает визуализацию. Его можно изменить командой `/cmgr set spark108.core.config.selectionPreviewEnabled false`. Команда `set` принимает прямоугольную или цилиндрическую область высотой в один блок. После активации блоки самой области заменяются на ванильные `minecraft:end_portal`.
+Рамку выделения рисует Spark108-Core. Параметр `selectionPreviewEnabled` в `config/spark108/core/config.json5` включает и выключает визуализацию. Его можно изменить командой `/cmgr set spark108.core.config.selectionPreviewEnabled false`. Команда `set` принимает прямоугольную или цилиндрическую область высотой в один блок. После активации блоки самой области заменяются на ванильные `minecraft:end_portal`.
 
 | Команда | Действие |
 | --- | --- |
@@ -73,5 +75,5 @@ Spark108-Core загружает две секции из `config/spark108/autoe
 
 На сервере команды требуют права оператора уровня 2. Сборка выполняется на Java 8 командой `gradlew.bat build` в Windows или `sh ./gradlew build` в Linux. Оба JAR появятся в `build/libs`.
 
-- `Spark108-AutoEndPortal-<версия>.jar` устанавливается в `mods` клиента или сервера Forge.
-- `Spark108-AutoEndPortal-<версия>-dev.jar` используется как зависимость для разработки в ForgeGradle с MCP-именами.
+- `Spark108-AutoEndPortal-1.3.jar` устанавливается в `mods` клиента или сервера Forge.
+- `Spark108-AutoEndPortal-1.3-dev.jar` используется как зависимость для разработки в ForgeGradle с MCP-именами.
